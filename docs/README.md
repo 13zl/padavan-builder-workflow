@@ -70,8 +70,3 @@
 ---
 
 Обсуждение: https://github.com/shvchk/padavan-builder-workflow/discussions/categories/общее
-
-
----
-
-Discussion: https://github.com/shvchk/padavan-builder-workflow/discussions/categories/general
