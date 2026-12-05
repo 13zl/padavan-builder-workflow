@@ -8,7 +8,7 @@
 
 - Copy your build config to [`build.config`](../build.config)
 
-  Build config template can be found in the [firmware repository](https://gitlab.com/hadzhioglu/padavan-ng/-/tree/master/trunk/configs/templates)
+  Build config template can be found in the [firmware repository](https://github.com/13zl/padavan-ng/tree/master/trunk/configs/templates)
 
 - Run the build process: [Actions](../../../actions) → [Build firmware](../../../actions/workflows/build.yml) → Run workflow
 
