@@ -1,72 +1,75 @@
-<p align="right">English | <a href="ru#readme">Русский</a></p>
+## Автоматическая сборка прошивки Padavan на серверах GitHub
 
-## Automatic Padavan firmware builds using GitHub servers
+### Использование
 
-### Usage
+- [Форкните репозиторий](https://github.com/shvchk/padavan-builder-workflow/fork), дальнейшие шаги выполняйте в своём форке
 
-- [Fork this repository](https://github.com/shvchk/padavan-builder-workflow/fork), further steps should be performed in your fork
+- Скопируйте свой конфиг сборки в [`build.config`](../../build.config)
 
-- Copy your build config to [`build.config`](../build.config)
+  Шаблон конфига для вашего устройства можно взять в [репозитории прошивки](https://github.com/13zl/padavan-ng/tree/master/trunk/configs/templates)
 
-  Build config template can be found in the [firmware repository](https://github.com/13zl/padavan-ng/tree/master/trunk/configs/templates)
+- Запустите сборку: [Actions](../../../../actions) → [Build firmware](../../../../actions/workflows/build.yml) → Run workflow
 
-- Run the build process: [Actions](../../../actions) → [Build firmware](../../../actions/workflows/build.yml) → Run workflow
+  ![run workflow](../misc/run-workflow.webp)
 
-  ![run workflow](misc/run-workflow.webp)
+  На странице появится запущенный процесс сборки (если не появляется, просто обновите страницу). Подробности о процессе можно узнать, нажав на него.
 
-  The build process will appear on the same page (if it doesn't appear, just refresh the page). You can get process details by clicking on it.
+  В зависимости от конфига, сборка обычно занимает от 10 до 60 минут.
 
-  Depending on the build config, build process usually takes from 10 to 60 minutes.
+- Пока процесс выполняется, индикатором статуса процесса будет золотистый круг
 
-- While the process is in progress, its status indicator would be gold-ish circle
+  ![workflow status progress](../misc/workflow-status-in-progress.webp)
 
-  ![workflow status progress](misc/workflow-status-in-progress.webp)
+- Если процесс завершится успешно, индикатор статуса процесса станет зелёным с галочкой
 
-- If the process finishes successfully, its status indicator would turn green with a check mark
+  ![workflow status success](../misc/workflow-status-success.webp)
 
-  ![workflow status success](misc/workflow-status-success.webp)
+  Нажмите на завершённый процесс. Архив с прошивкой будет хранится в его артефактах:
 
-  Click on the finished process. Archive with the firmware would be stored as its artifact:
+  ![workflow artifacts](../misc/workflow-artifacts.webp)
 
-  ![workflow artifacts](misc/workflow-artifacts.webp)
+  Лицензия прошивки не подразумевает распространения готовых сборок, поэтому архив с прошивкой для личного пользования хранится в течение 7 дней.
 
-  Firmware license does not permit binaries distribution, so artifacts are stored for 7 days for personal use.
+- Если процесс завершится с ошибкой, индикатор статуса процесса станет красным с крестиком
 
-- If the process finishes with an error, its status indicator would turn red with a cross
+  ![workflow status fail](../misc/workflow-status-fail.webp)
 
-  ![workflow status fail](misc/workflow-status-fail.webp)
+  Нажмите на завершённый процесс. Для получения подробностей об ошибке нажмите на завершившуюся с ошибкой задачу `build` слева:
 
-  Click on the finished process. To get details about the error, click on the failed `build` job at the left:
+  ![workflow details fail](../misc/workflow-details-fail.webp)
 
-  ![workflow details fail](misc/workflow-details-fail.webp)
+  Откроется отчёт о выполнении задачи:
 
-  Job report will be opened:
+  ![workflow details get logs](../misc/workflow-details-get-logs.webp)
 
-  ![workflow details get logs](misc/workflow-details-get-logs.webp)
+  Здесь сразу видно, что ошибка возникла на шаге Check firmware size — проверки размера прошивки — этот шаг отмечен красным кружком с крестиком. Далее указана конкретная причина: *Firmware size (18,492,849 bytes) exceeds max size (16,187,392 bytes) for your target device* — то есть размер собранной прошивки превышает максимально допустимый для устройства размер.
 
-  Here it's immediately obvious that it was *Check firmware size* step that failed — it is marked with a red circle with a cross. Specific reason is shown below: *Firmware size (18,492,849 bytes) exceeds max size (16,187,392 bytes) for your target device* — i.e. built firmware size is too big for the target device.
+  В случае любых ошибок причина обычно указана в конце лога, как в примере выше. Для просмотра полного лога нажмите на шестерёнку ⚙️ в верхнем правом углу и выберите View raw logs. Можно также загрузить сжатый архив с логом, выбрав Download log archive.
 
-  In case of any error its reason is usually shown at the end of the log, as in the example above. To view full log click on the cog ⚙️ icon in the top right corner → View raw logs. You can also download compressed log archive in the same menu → Download log archive.
-
-  If you can't figure out the problem on your own, you can ask community or firmware developer for help. In this case don't forget to attach the log archive.
+  Если не удалось разобраться в причине ошибки самостоятельно, можно обратиться за помощью к сообществу или разработчику прошивки. В таком случае не забудьте приложить архив с логом.
 
 
-### Updating your fork
+### Обновление форка
 
-To sync your fork with its origin repository, just click *Sync fork* → *Update branch* at the top of the main page of your fork:
+Чтобы синхронизировать ваш форк с репозиторием-источником, просто нажмите *Sync fork* → *Update branch* в верхней части главной страницы вашего форка:
 
-![sync fork](misc/sync-fork.webp)
+![sync fork](../misc/sync-fork.webp)
 
 
-### Advanced usage
+### Дополнительные возможности
 
-You can set the firmware repository, branch, specific tag or commit in the [`variables`](../variables) file.
+Вы можете указать репозиторий прошивки, ветку, конкретный тег или коммит в файле [`variables`](../../variables).
 
-In the [`variables`](../variables) file you can also specify which themes you want to install by uncommenting theme names in the `PADAVAN_THEMES` variable. Themes repository can be set with the `PADAVAN_THEMES_REPO` variable.
+В файле [`variables`](../../variables) также можно указать необходимые для установки темы, раскомментировав их в переменной `PADAVAN_THEMES`. Репозиторий с темами можно указать в переменной `PADAVAN_THEMES_REPO`.
 
-You can create a `pre-build.sh` script with any custom commands, which will be executed just before build process. By that time firmware source code is already downloaded, so you can add or change anything in it.
+Вы можете создать скрипт `pre-build.sh` с любыми кастомными командами, который будет выполнен непосредственно перед процессом сборки. К тому времени исходный код прошивки уже загружен, так что вы можете добавлять в него или изменять в нём что угодно.
 
-You can create a `post-build.sh` script, which will be executed right after build process.
+Вы можете создать скрипт `post-build.sh`, который будет выполнен сразу после процесса сборки.
+
+
+---
+
+Обсуждение: https://github.com/shvchk/padavan-builder-workflow/discussions/categories/общее
 
 
 ---
