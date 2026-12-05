@@ -8,7 +8,7 @@
 
 - Скопируйте свой конфиг сборки в [`build.config`](../../build.config)
 
-  Шаблон конфига для вашего устройства можно взять в [репозитории прошивки](https://gitlab.com/hadzhioglu/padavan-ng/-/tree/master/trunk/configs/templates)
+  Шаблон конфига для вашего устройства можно взять в [репозитории прошивки](https://github.com/13zl/padavan-ng/tree/master/trunk/configs/templates)
 
 - Запустите сборку: [Actions](../../../../actions) → [Build firmware](../../../../actions/workflows/build.yml) → Run workflow
 
